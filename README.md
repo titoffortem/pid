@@ -3,7 +3,7 @@
 This repository provides a Python training pipeline for a neural-network regulator that predicts the PID control output (`PID_OUT`) from compressor suction telemetry. The loader trims everything before the date column and uses the fields that follow the date/time, as in the dataset example provided.
 
 ## Dataset expectations
-The loader searches each line for a date token in `dd.mm.yyyy` format, trims everything before it, detects the delimiter (tab/semicolon/comma), and then expects the following columns:
+The loader searches each line for a date token in `dd.mm.yyyy` format, trims everything before it, detects the delimiter (prefers tab, then semicolon, then comma), and then expects the following columns:
 
 1. `Date`
 2. `Time`

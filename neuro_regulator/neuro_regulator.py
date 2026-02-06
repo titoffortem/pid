@@ -28,11 +28,13 @@ class ParsedRow:
 
 
 def _detect_delimiter(sample: str) -> str | None:
-    try:
-        dialect = csv.Sniffer().sniff(sample, delimiters="\t;,")
-        return dialect.delimiter
-    except csv.Error:
-        return None
+    if "\t" in sample:
+        return "\t"
+    if ";" in sample:
+        return ";"
+    if "," in sample:
+        return ","
+    return None
 
 
 def _split_after_date(line: str) -> ParsedRow | None:
